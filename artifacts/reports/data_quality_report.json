@@ -1,0 +1,342 @@
+{
+  "status": "passed",
+  "validated_at_utc": "2026-12-17T07:55:58.971402+00:00",
+  "row_count": 200,
+  "column_count": 5,
+  "expectations_total": 19,
+  "expectations_passed": 19,
+  "expectations_failed": 0,
+  "expectations": [
+    {
+      "name": "expect_table_columns_to_match_ordered_list",
+      "column": null,
+      "passed": true,
+      "observed_value": [
+        "CustomerID",
+        "Gender",
+        "Age",
+        "Annual Income (k$)",
+        "Spending Score (1-100)"
+      ],
+      "expected_condition": "exact columns ['CustomerID', 'Gender', 'Age', 'Annual Income (k$)', 'Spending Score (1-100)']",
+      "severity": "critical"
+    },
+    {
+      "name": "expect_table_row_count_to_be_positive",
+      "column": null,
+      "passed": true,
+      "observed_value": 200,
+      "expected_condition": "row_count > 0",
+      "severity": "critical"
+    },
+    {
+      "name": "expect_no_duplicate_rows",
+      "column": null,
+      "passed": true,
+      "observed_value": 0,
+      "expected_condition": "duplicate_rows == 0",
+      "severity": "critical"
+    },
+    {
+      "name": "expect_column_values_to_be_unique",
+      "column": "CustomerID",
+      "passed": true,
+      "observed_value": 0,
+      "expected_condition": "duplicate_ids == 0",
+      "severity": "critical"
+    },
+    {
+      "name": "expect_column_values_to_not_be_null",
+      "column": "CustomerID",
+      "passed": true,
+      "observed_value": 0,
+      "expected_condition": "null_count == 0",
+      "severity": "critical"
+    },
+    {
+      "name": "expect_column_to_be_numeric",
+      "column": "CustomerID",
+      "passed": true,
+      "observed_value": "int64",
+      "expected_condition": "numeric dtype (int64)",
+      "severity": "critical"
+    },
+    {
+      "name": "expect_column_values_to_be_between",
+      "column": "CustomerID",
+      "passed": true,
+      "observed_value": {
+        "min": 1.0,
+        "max": 200.0,
+        "out_of_range_count": 0
+      },
+      "expected_condition": "1 <= value <= 1000000",
+      "severity": "critical"
+    },
+    {
+      "name": "expect_column_values_to_not_be_null",
+      "column": "Gender",
+      "passed": true,
+      "observed_value": 0,
+      "expected_condition": "null_count == 0",
+      "severity": "critical"
+    },
+    {
+      "name": "expect_column_to_be_string",
+      "column": "Gender",
+      "passed": true,
+      "observed_value": "string",
+      "expected_condition": "string dtype",
+      "severity": "critical"
+    },
+    {
+      "name": "expect_column_values_to_be_in_set",
+      "column": "Gender",
+      "passed": true,
+      "observed_value": {
+        "unique_values": [
+          "Female",
+          "Male"
+        ],
+        "unexpected_values": []
+      },
+      "expected_condition": "values in ['Male', 'Female']",
+      "severity": "critical"
+    },
+    {
+      "name": "expect_column_values_to_not_be_null",
+      "column": "Age",
+      "passed": true,
+      "observed_value": 0,
+      "expected_condition": "null_count == 0",
+      "severity": "critical"
+    },
+    {
+      "name": "expect_column_to_be_numeric",
+      "column": "Age",
+      "passed": true,
+      "observed_value": "int64",
+      "expected_condition": "numeric dtype (int64)",
+      "severity": "critical"
+    },
+    {
+      "name": "expect_column_values_to_be_between",
+      "column": "Age",
+      "passed": true,
+      "observed_value": {
+        "min": 18.0,
+        "max": 70.0,
+        "out_of_range_count": 0
+      },
+      "expected_condition": "18 <= value <= 100",
+      "severity": "critical"
+    },
+    {
+      "name": "expect_column_values_to_not_be_null",
+      "column": "Annual Income (k$)",
+      "passed": true,
+      "observed_value": 0,
+      "expected_condition": "null_count == 0",
+      "severity": "critical"
+    },
+    {
+      "name": "expect_column_to_be_numeric",
+      "column": "Annual Income (k$)",
+      "passed": true,
+      "observed_value": "int64",
+      "expected_condition": "numeric dtype (int64)",
+      "severity": "critical"
+    },
+    {
+      "name": "expect_column_values_to_be_between",
+      "column": "Annual Income (k$)",
+      "passed": true,
+      "observed_value": {
+        "min": 15.0,
+        "max": 137.0,
+        "out_of_range_count": 0
+      },
+      "expected_condition": "0 <= value <= 500",
+      "severity": "critical"
+    },
+    {
+      "name": "expect_column_values_to_not_be_null",
+      "column": "Spending Score (1-100)",
+      "passed": true,
+      "observed_value": 0,
+      "expected_condition": "null_count == 0",
+      "severity": "critical"
+    },
+    {
+      "name": "expect_column_to_be_numeric",
+      "column": "Spending Score (1-100)",
+      "passed": true,
+      "observed_value": "int64",
+      "expected_condition": "numeric dtype (int64)",
+      "severity": "critical"
+    },
+    {
+      "name": "expect_column_values_to_be_between",
+      "column": "Spending Score (1-100)",
+      "passed": true,
+      "observed_value": {
+        "min": 1.0,
+        "max": 99.0,
+        "out_of_range_count": 0
+      },
+      "expected_condition": "1 <= value <= 100",
+      "severity": "critical"
+    }
+  ],
+  "outlier_diagnostics": {
+    "CustomerID": {
+      "count": 200,
+      "mean": 100.5,
+      "std": 57.8792,
+      "min": 1.0,
+      "q1": 50.75,
+      "median": 100.5,
+      "q3": 150.25,
+      "max": 200.0,
+      "iqr": 99.5,
+      "iqr_lower_fence": -98.5,
+      "iqr_upper_fence": 299.5,
+      "iqr_outlier_count": 0,
+      "iqr_outlier_values": [],
+      "iqr_outlier_row_indices": [],
+      "zscore_gt_3_count": 0,
+      "zscore_gt_3_row_indices": [],
+      "action_taken": "retained_for_inspection"
+    },
+    "Age": {
+      "count": 200,
+      "mean": 38.85,
+      "std": 13.969,
+      "min": 18.0,
+      "q1": 28.75,
+      "median": 36.0,
+      "q3": 49.0,
+      "max": 70.0,
+      "iqr": 20.25,
+      "iqr_lower_fence": -1.625,
+      "iqr_upper_fence": 79.375,
+      "iqr_outlier_count": 0,
+      "iqr_outlier_values": [],
+      "iqr_outlier_row_indices": [],
+      "zscore_gt_3_count": 0,
+      "zscore_gt_3_row_indices": [],
+      "action_taken": "retained_for_inspection"
+    },
+    "Annual Income (k$)": {
+      "count": 200,
+      "mean": 60.56,
+      "std": 26.2647,
+      "min": 15.0,
+      "q1": 41.5,
+      "median": 61.5,
+      "q3": 78.0,
+      "max": 137.0,
+      "iqr": 36.5,
+      "iqr_lower_fence": -13.25,
+      "iqr_upper_fence": 132.75,
+      "iqr_outlier_count": 2,
+      "iqr_outlier_values": [
+        137.0,
+        137.0
+      ],
+      "iqr_outlier_row_indices": [
+        198,
+        199
+      ],
+      "zscore_gt_3_count": 0,
+      "zscore_gt_3_row_indices": [],
+      "action_taken": "retained_for_inspection"
+    },
+    "Spending Score (1-100)": {
+      "count": 200,
+      "mean": 50.2,
+      "std": 25.8235,
+      "min": 1.0,
+      "q1": 34.75,
+      "median": 50.0,
+      "q3": 73.0,
+      "max": 99.0,
+      "iqr": 38.25,
+      "iqr_lower_fence": -22.625,
+      "iqr_upper_fence": 130.375,
+      "iqr_outlier_count": 0,
+      "iqr_outlier_values": [],
+      "iqr_outlier_row_indices": [],
+      "zscore_gt_3_count": 0,
+      "zscore_gt_3_row_indices": [],
+      "action_taken": "retained_for_inspection"
+    }
+  },
+  "statistical_summary": {
+    "CustomerID": {
+      "count": 200.0,
+      "unique": null,
+      "top": null,
+      "freq": null,
+      "mean": 100.5,
+      "std": 57.879184514,
+      "min": 1.0,
+      "25%": 50.75,
+      "50%": 100.5,
+      "75%": 150.25,
+      "max": 200.0
+    },
+    "Gender": {
+      "count": 200,
+      "unique": 2,
+      "top": "Female",
+      "freq": 112,
+      "mean": null,
+      "std": null,
+      "min": null,
+      "25%": null,
+      "50%": null,
+      "75%": null,
+      "max": null
+    },
+    "Age": {
+      "count": 200.0,
+      "unique": null,
+      "top": null,
+      "freq": null,
+      "mean": 38.85,
+      "std": 13.9690073316,
+      "min": 18.0,
+      "25%": 28.75,
+      "50%": 36.0,
+      "75%": 49.0,
+      "max": 70.0
+    },
+    "Annual Income (k$)": {
+      "count": 200.0,
+      "unique": null,
+      "top": null,
+      "freq": null,
+      "mean": 60.56,
+      "std": 26.2647211653,
+      "min": 15.0,
+      "25%": 41.5,
+      "50%": 61.5,
+      "75%": 78.0,
+      "max": 137.0
+    },
+    "Spending Score (1-100)": {
+      "count": 200.0,
+      "unique": null,
+      "top": null,
+      "freq": null,
+      "mean": 50.2,
+      "std": 25.8235216684,
+      "min": 1.0,
+      "25%": 34.75,
+      "50%": 50.0,
+      "75%": 73.0,
+      "max": 99.0
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "status": "success",
+  "ingested_at_utc": "2026-12-17T07:55:58.897306+00:00",
+  "raw_sha256": "416a4f62a8f33841a16e1db5297f0e05d3b65b05e73632cedae58e739e1e1f77",
+  "expected_row_count": 200,
+  "actual_row_count": 200,
+  "row_count_matches_expected": true,
+  "column_count": 5,
+  "duplicate_row_count": 0,
+  "duplicate_id_count": 0,
+  "total_missing_values": 0,
+  "columns": {
+    "CustomerID": {
+      "dtype": "int64",
+      "non_null_count": 200,
+      "null_count": 0,
+      "unique_count": 200,
+      "min": 1.0,
+      "max": 200.0,
+      "mean": 100.5,
+      "std": 57.8792,
+      "median": 100.5
+    },
+    "Gender": {
+      "dtype": "string",
+      "non_null_count": 200,
+      "null_count": 0,
+      "unique_count": 2,
+      "value_counts": {
+        "Female": 112,
+        "Male": 88
+      }
+    },
+    "Age": {
+      "dtype": "int64",
+      "non_null_count": 200,
+      "null_count": 0,
+      "unique_count": 51,
+      "min": 18.0,
+      "max": 70.0,
+      "mean": 38.85,
+      "std": 13.969,
+      "median": 36.0
+    },
+    "Annual Income (k$)": {
+      "dtype": "int64",
+      "non_null_count": 200,
+      "null_count": 0,
+      "unique_count": 64,
+      "min": 15.0,
+      "max": 137.0,
+      "mean": 60.56,
+      "std": 26.2647,
+      "median": 61.5
+    },
+    "Spending Score (1-100)": {
+      "dtype": "int64",
+      "non_null_count": 200,
+      "null_count": 0,
+      "unique_count": 84,
+      "min": 1.0,
+      "max": 99.0,
+      "mean": 50.2,
+      "std": 25.8235,
+      "median": 50.0
+    }
+  }
+}

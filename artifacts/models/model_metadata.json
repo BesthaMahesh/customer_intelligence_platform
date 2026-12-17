@@ -1,0 +1,181 @@
+{
+  "model_name": "customer_segmentation_kmeans",
+  "model_version": "1.0.0",
+  "algorithm": "KMeans",
+  "trained_at_utc": "2026-12-17T07:57:59.929159+00:00",
+  "feature_columns": [
+    "Age",
+    "Annual Income (k$)",
+    "Spending Score (1-100)"
+  ],
+  "scaling_method": "robust",
+  "n_clusters": 6,
+  "random_state": 42,
+  "n_init": 20,
+  "metrics": {
+    "n_clusters": 6,
+    "inertia": 64.5408,
+    "silhouette_score": 0.427646,
+    "calinski_harabasz_score": 134.6023,
+    "davies_bouldin_score": 0.828288,
+    "cluster_sizes": {
+      "0": 45,
+      "1": 39,
+      "2": 21,
+      "3": 39,
+      "4": 32,
+      "5": 24
+    },
+    "cluster_size_pcts": {
+      "0": 0.225,
+      "1": 0.195,
+      "2": 0.105,
+      "3": 0.195,
+      "4": 0.16,
+      "5": 0.12
+    },
+    "min_cluster_size": 21,
+    "max_cluster_size": 45,
+    "min_cluster_size_pct": 0.105,
+    "max_cluster_size_pct": 0.225,
+    "mean_stability_ari": 0.996933,
+    "min_stability_ari": 0.98773
+  },
+  "meets_selection_criteria": true,
+  "centroids_original": {
+    "0": {
+      "Age": 56.3333,
+      "Annual Income (k$)": 54.2667,
+      "Spending Score (1-100)": 49.0667
+    },
+    "1": {
+      "Age": 26.5128,
+      "Annual Income (k$)": 57.9744,
+      "Spending Score (1-100)": 46.6923
+    },
+    "2": {
+      "Age": 45.5238,
+      "Annual Income (k$)": 26.2857,
+      "Spending Score (1-100)": 19.381
+    },
+    "3": {
+      "Age": 32.6923,
+      "Annual Income (k$)": 86.5385,
+      "Spending Score (1-100)": 82.1282
+    },
+    "4": {
+      "Age": 42.625,
+      "Annual Income (k$)": 89.4375,
+      "Spending Score (1-100)": 17.3438
+    },
+    "5": {
+      "Age": 25.25,
+      "Annual Income (k$)": 25.8333,
+      "Spending Score (1-100)": 76.9167
+    }
+  },
+  "segment_profiles": {
+    "0": {
+      "cluster_id": 0,
+      "segment_name": "Mature Balanced Regulars",
+      "customer_count": 45,
+      "customer_share_pct": 22.5,
+      "avg_age": 56.33,
+      "min_age": 43,
+      "max_age": 70,
+      "avg_annual_income_k": 54.27,
+      "avg_spending_score": 49.07,
+      "female_count": 26,
+      "male_count": 19,
+      "female_pct": 57.8,
+      "male_pct": 42.2,
+      "business_interpretation": "Older customers with moderate annual income and steady, predictable spending.",
+      "marketing_strategy": "Focus on reliability, repeat-visit loyalty perks, comfort/utility categories, and seasonal appreciation campaigns."
+    },
+    "1": {
+      "cluster_id": 1,
+      "segment_name": "Young Mainstream Shoppers",
+      "customer_count": 39,
+      "customer_share_pct": 19.5,
+      "avg_age": 26.51,
+      "min_age": 18,
+      "max_age": 40,
+      "avg_annual_income_k": 57.97,
+      "avg_spending_score": 46.69,
+      "female_count": 24,
+      "male_count": 15,
+      "female_pct": 61.5,
+      "male_pct": 38.5,
+      "business_interpretation": "Younger customers with moderate income and balanced spending behaviour.",
+      "marketing_strategy": "Drive engagement via mobile-first campaigns, social referrals, and trend-driven mid-tier product recommendations."
+    },
+    "2": {
+      "cluster_id": 2,
+      "segment_name": "Budget-Conscious Occasional Shoppers",
+      "customer_count": 21,
+      "customer_share_pct": 10.5,
+      "avg_age": 45.52,
+      "min_age": 20,
+      "max_age": 67,
+      "avg_annual_income_k": 26.29,
+      "avg_spending_score": 19.38,
+      "female_count": 13,
+      "male_count": 8,
+      "female_pct": 61.9,
+      "male_pct": 38.1,
+      "business_interpretation": "Customers with both lower annual income and conservative spending scores.",
+      "marketing_strategy": "Use low-cost digital campaigns highlighting essential value packs, clearance events, and entry-level loyalty discounts."
+    },
+    "3": {
+      "cluster_id": 3,
+      "segment_name": "High-Value Prime Shoppers",
+      "customer_count": 39,
+      "customer_share_pct": 19.5,
+      "avg_age": 32.69,
+      "min_age": 27,
+      "max_age": 40,
+      "avg_annual_income_k": 86.54,
+      "avg_spending_score": 82.13,
+      "female_count": 21,
+      "male_count": 18,
+      "female_pct": 53.8,
+      "male_pct": 46.2,
+      "business_interpretation": "Customers with high annual income and high spending scores, representing top current revenue contributors.",
+      "marketing_strategy": "Prioritize VIP retention, early access to premium launches, personalized concierge offers, and tiered loyalty rewards."
+    },
+    "4": {
+      "cluster_id": 4,
+      "segment_name": "Affluent Conservative Savers",
+      "customer_count": 32,
+      "customer_share_pct": 16.0,
+      "avg_age": 42.62,
+      "min_age": 19,
+      "max_age": 59,
+      "avg_annual_income_k": 89.44,
+      "avg_spending_score": 17.34,
+      "female_count": 14,
+      "male_count": 18,
+      "female_pct": 43.8,
+      "male_pct": 56.2,
+      "business_interpretation": "Customers with high annual income but low mall spending scores, indicating untapped wallet share.",
+      "marketing_strategy": "Target with quality-focused value propositions, curated premium bundles, and high-trust experiential promotions."
+    },
+    "5": {
+      "cluster_id": 5,
+      "segment_name": "Value-Seeking High Spenders",
+      "customer_count": 24,
+      "customer_share_pct": 12.0,
+      "avg_age": 25.25,
+      "min_age": 18,
+      "max_age": 35,
+      "avg_annual_income_k": 25.83,
+      "avg_spending_score": 76.92,
+      "female_count": 14,
+      "male_count": 10,
+      "female_pct": 58.3,
+      "male_pct": 41.7,
+      "business_interpretation": "Customers with lower annual income yet high spending engagement, likely drawn to aspirational or promotional purchases.",
+      "marketing_strategy": "Engage with seasonal flash deals, installment-friendly bundles, and points-based cashback incentives without overextending credit risk."
+    }
+  }
+}

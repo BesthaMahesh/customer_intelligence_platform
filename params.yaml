@@ -1,0 +1,126 @@
+project:
+  name: customer-intelligence-platform
+  version: 1.0.0
+  random_state: 42
+
+data:
+  raw_path: data/raw/Mall_Customers.csv
+  processed_parquet_path: data/processed/customers.parquet
+  metadata_path: data/processed/metadata.json
+  validated_parquet_path: data/processed/customers_validated.parquet
+  reference_path: data/reference/reference_customers.parquet
+  features_path: data/features/customer_features.parquet
+  segments_path: data/features/customer_segments.csv
+  id_column: CustomerID
+  categorical_columns:
+    - Gender
+  expected_columns:
+    - CustomerID
+    - Gender
+    - Age
+    - Annual Income (k$)
+    - Spending Score (1-100)
+  expected_row_count: 200
+  schema:
+    CustomerID:
+      dtype: int64
+      min: 1
+      max: 1000000
+      nullable: false
+      unique: true
+    Gender:
+      dtype: string
+      allowed_values:
+        - Male
+        - Female
+      nullable: false
+    Age:
+      dtype: int64
+      min: 18
+      max: 100
+      nullable: false
+    Annual Income (k$):
+      dtype: int64
+      min: 0
+      max: 500
+      nullable: false
+    Spending Score (1-100):
+      dtype: int64
+      min: 1
+      max: 100
+      nullable: false
+
+features:
+  primary_features:
+    - Age
+    - Annual Income (k$)
+    - Spending Score (1-100)
+  comparison_features:
+    - Annual Income (k$)
+    - Spending Score (1-100)
+  demographic_columns:
+    - Gender
+  scaling_methods:
+    - standard
+    - robust
+  default_scaling: standard
+
+training:
+  candidate_k:
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+  n_init: 20
+  max_iter: 300
+  random_state: 42
+  stability_seeds:
+    - 42
+    - 7
+    - 101
+    - 2024
+    - 999
+  optuna_n_trials: 18
+  selection_criteria:
+    min_silhouette_score: 0.30
+    min_cluster_size_pct: 0.05
+    max_cluster_size_pct: 0.60
+    min_stability_ari: 0.85
+
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+  experiment_name: customer-segmentation-kmeans
+  registered_model_name: customer_segmentation_kmeans
+
+artifacts:
+  models_dir: artifacts/models
+  reports_dir: artifacts/reports
+  plots_dir: artifacts/plots
+  ingestion_report_path: artifacts/reports/data_ingestion_report.json
+  quality_report_path: artifacts/reports/data_quality_report.json
+  evaluation_report_path: artifacts/reports/model_evaluation.json
+  cluster_profiles_path: artifacts/reports/cluster_profiles.csv
+  model_bundle_path: artifacts/models/segmentation_bundle.joblib
+  preprocessor_path: artifacts/models/preprocessor.joblib
+  model_metadata_path: artifacts/models/model_metadata.json
+
+monitoring:
+  drift_config_path: monitoring/drift_config.yaml
+  drift_report_json_path: artifacts/reports/drift_report.json
+  drift_report_html_path: artifacts/reports/drift_report.html
+  drift_p_value_threshold: 0.05
+  psi_threshold: 0.2
+
+api:
+  host: 0.0.0.0
+  port: 8000
+  log_level: info
+
+dashboard:
+  api_base_url: http://localhost:8000
+  port: 8501

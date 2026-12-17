@@ -1,0 +1,53 @@
+name: Customer Intelligence Platform CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Run Ruff linter
+        run: ruff check src api dashboard orchestration tests
+
+      - name: Run end-to-end data and training pipeline
+        run: |
+          python -m src.ingestion.ingestion
+          python -m src.validation.validate_data
+          python -m src.preprocessing.preprocess
+          python -m src.training.train
+
+      - name: Run Pytest suite
+        run: pytest -v
+
+  docker-build-validation:
+    needs: lint-and-test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate Docker Compose syntax
+        run: docker compose -f infrastructure/docker-compose.yml config
+
+      - name: Build API and Dashboard images
+        run: |
+          docker build -f infrastructure/Dockerfile.api -t cip-api:ci .
+          docker build -f infrastructure/Dockerfile.dashboard -t cip-dashboard:ci .

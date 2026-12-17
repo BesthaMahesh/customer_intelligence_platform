@@ -1,0 +1,18 @@
+monitoring:
+  reference_dataset_path: data/reference/reference_customers.parquet
+  segments_reference_path: data/features/customer_segments.csv
+  monitored_features:
+    - Age
+    - Annual Income (k$)
+    - Spending Score (1-100)
+  categorical_features:
+    - Gender
+  tests:
+    ks_p_value_threshold: 0.05
+    psi_warning_threshold: 0.10
+    psi_critical_threshold: 0.20
+    max_missing_share: 0.01
+    segment_share_shift_threshold: 0.15
+  outputs:
+    json_report_path: artifacts/reports/drift_report.json
+    html_report_path: artifacts/reports/drift_report.html

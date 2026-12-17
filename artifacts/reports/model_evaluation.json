@@ -1,0 +1,1426 @@
+{
+  "trained_at_utc": "2026-12-17T07:57:59.929159+00:00",
+  "model_version": "1.0.0",
+  "selected_configuration": {
+    "feature_set": "primary",
+    "feature_columns": [
+      "Age",
+      "Annual Income (k$)",
+      "Spending Score (1-100)"
+    ],
+    "scaling_method": "robust",
+    "n_clusters": 6,
+    "n_init": 20,
+    "max_iter": 300,
+    "random_state": 42,
+    "meets_selection_criteria": true,
+    "rejection_reasons": []
+  },
+  "final_metrics": {
+    "n_clusters": 6,
+    "inertia": 64.5408,
+    "silhouette_score": 0.427646,
+    "calinski_harabasz_score": 134.6023,
+    "davies_bouldin_score": 0.828288,
+    "cluster_sizes": {
+      "0": 45,
+      "1": 39,
+      "2": 21,
+      "3": 39,
+      "4": 32,
+      "5": 24
+    },
+    "cluster_size_pcts": {
+      "0": 0.225,
+      "1": 0.195,
+      "2": 0.105,
+      "3": 0.195,
+      "4": 0.16,
+      "5": 0.12
+    },
+    "min_cluster_size": 21,
+    "max_cluster_size": 45,
+    "min_cluster_size_pct": 0.105,
+    "max_cluster_size_pct": 0.225,
+    "mean_stability_ari": 0.996933,
+    "min_stability_ari": 0.98773
+  },
+  "centroids_original": {
+    "0": {
+      "Age": 56.3333,
+      "Annual Income (k$)": 54.2667,
+      "Spending Score (1-100)": 49.0667
+    },
+    "1": {
+      "Age": 26.5128,
+      "Annual Income (k$)": 57.9744,
+      "Spending Score (1-100)": 46.6923
+    },
+    "2": {
+      "Age": 45.5238,
+      "Annual Income (k$)": 26.2857,
+      "Spending Score (1-100)": 19.381
+    },
+    "3": {
+      "Age": 32.6923,
+      "Annual Income (k$)": 86.5385,
+      "Spending Score (1-100)": 82.1282
+    },
+    "4": {
+      "Age": 42.625,
+      "Annual Income (k$)": 89.4375,
+      "Spending Score (1-100)": 17.3438
+    },
+    "5": {
+      "Age": 25.25,
+      "Annual Income (k$)": 25.8333,
+      "Spending Score (1-100)": 76.9167
+    }
+  },
+  "comparisons": {
+    "feature_set_comparison": {
+      "comparison": {
+        "best_k_by_silhouette": 5,
+        "best_scaling_method": "standard",
+        "best_silhouette_score": 0.554657,
+        "inertia": 65.5684,
+        "mean_stability_ari": 1.0
+      },
+      "primary": {
+        "best_k_by_silhouette": 6,
+        "best_scaling_method": "robust",
+        "best_silhouette_score": 0.427646,
+        "inertia": 64.5408,
+        "mean_stability_ari": 0.996933
+      }
+    },
+    "primary_scaler_comparison": {
+      "robust": {
+        "best_k_by_silhouette": 6,
+        "best_silhouette_score": 0.427646,
+        "inertia": 64.5408,
+        "mean_stability_ari": 0.996933
+      },
+      "standard": {
+        "best_k_by_silhouette": 6,
+        "best_silhouette_score": 0.427428,
+        "inertia": 133.8683,
+        "mean_stability_ari": 0.994306
+      }
+    },
+    "selection_rationale": "Selected primary 3-feature model (['Age', 'Annual Income (k$)', 'Spending Score (1-100)']) with robust scaling and K=6 clusters because it aligns with the Age + Income + Spending API serving contract while achieving silhouette_score=0.4276, mean_stability_ari=0.9969, and balanced cluster sizes (10.5% to 22.5%). While the 2-feature (Income + Spending) experiment can yield higher geometric 2D silhouette separation by ignoring Age, the 3-feature model preserves age-based segmentation among middle-income shoppers for richer marketing profiles."
+  },
+  "optuna_study": {
+    "n_trials": 18,
+    "best_value": 0.599352,
+    "best_params": {
+      "scaling_method": "robust",
+      "k": 6,
+      "init": "k-means++",
+      "n_init": 30
+    },
+    "best_trial_attrs": {
+      "silhouette_score": 0.427646,
+      "mean_stability_ari": 1.0,
+      "inertia": 64.5408,
+      "meets_criteria": true
+    }
+  },
+  "grid_experiments": [
+    {
+      "feature_set": "primary",
+      "feature_columns": [
+        "Age",
+        "Annual Income (k$)",
+        "Spending Score (1-100)"
+      ],
+      "scaling_method": "standard",
+      "k": 2,
+      "n_init": 20,
+      "max_iter": 300,
+      "random_state": 42,
+      "inertia": 389.3862,
+      "silhouette_score": 0.335472,
+      "calinski_harabasz_score": 107.0956,
+      "davies_bouldin_score": 1.260682,
+      "min_cluster_size": 97,
+      "max_cluster_size": 103,
+      "min_cluster_size_pct": 0.485,
+      "max_cluster_size_pct": 0.515,
+      "mean_stability_ari": 1.0,
+      "min_stability_ari": 1.0,
+      "cluster_sizes": {
+        "0": 103,
+        "1": 97
+      },
+      "meets_criteria": true,
+      "rejection_reasons": []
+    },
+    {
+      "feature_set": "primary",
+      "feature_columns": [
+        "Age",
+        "Annual Income (k$)",
+        "Spending Score (1-100)"
+      ],
+      "scaling_method": "standard",
+      "k": 3,
+      "n_init": 20,
+      "max_iter": 300,
+      "random_state": 42,
+      "inertia": 295.2122,
+      "silhouette_score": 0.357793,
+      "calinski_harabasz_score": 101.6949,
+      "davies_bouldin_score": 1.05027,
+      "min_cluster_size": 41,
+      "max_cluster_size": 91,
+      "min_cluster_size_pct": 0.205,
+      "max_cluster_size_pct": 0.455,
+      "mean_stability_ari": 1.0,
+      "min_stability_ari": 1.0,
+      "cluster_sizes": {
+        "0": 68,
+        "1": 41,
+        "2": 91
+      },
+      "meets_criteria": true,
+      "rejection_reasons": []
+    },
+    {
+      "feature_set": "primary",
+      "feature_columns": [
+        "Age",
+        "Annual Income (k$)",
+        "Spending Score (1-100)"
+      ],
+      "scaling_method": "standard",
+      "k": 4,
+      "n_init": 20,
+      "max_iter": 300,
+      "random_state": 42,
+      "inertia": 205.2251,
+      "silhouette_score": 0.403958,
+      "calinski_harabasz_score": 125.6764,
+      "davies_bouldin_score": 0.930796,
+      "min_cluster_size": 38,
+      "max_cluster_size": 65,
+      "min_cluster_size_pct": 0.19,
+      "max_cluster_size_pct": 0.325,
+      "mean_stability_ari": 1.0,
+      "min_stability_ari": 1.0,
+      "cluster_sizes": {
+        "0": 65,
+        "1": 40,
+        "2": 57,
+        "3": 38
+      },
+      "meets_criteria": true,
+      "rejection_reasons": []
+    },
+    {
+      "feature_set": "primary",
+      "feature_columns": [
+        "Age",
+        "Annual Income (k$)",
+        "Spending Score (1-100)"
+      ],
+      "scaling_method": "standard",
+      "k": 5,
+      "n_init": 20,
+      "max_iter": 300,
+      "random_state": 42,
+      "inertia": 168.2476,
+      "silhouette_score": 0.416643,
+      "calinski_harabasz_score": 125.1009,
+      "davies_bouldin_score": 0.874551,
+      "min_cluster_size": 20,
+      "max_cluster_size": 54,
+      "min_cluster_size_pct": 0.1,
+      "max_cluster_size_pct": 0.27,
+      "mean_stability_ari": 1.0,
+      "min_stability_ari": 1.0,
+      "cluster_sizes": {
+        "0": 20,
+        "1": 54,
+        "2": 40,
+        "3": 39,
+        "4": 47
+      },
+      "meets_criteria": true,
+      "rejection_reasons": []
+    },
+    {
+      "feature_set": "primary",
+      "feature_columns": [
+        "Age",
+        "Annual Income (k$)",
+        "Spending Score (1-100)"
+      ],
+      "scaling_method": "standard",
+      "k": 6,
+      "n_init": 20,
+      "max_iter": 300,
+      "random_state": 42,
+      "inertia": 133.8683,
+      "silhouette_score": 0.427428,
+      "calinski_harabasz_score": 135.1022,
+      "davies_bouldin_score": 0.827743,
+      "min_cluster_size": 21,
+      "max_cluster_size": 45,
+      "min_cluster_size_pct": 0.105,
+      "max_cluster_size_pct": 0.225,
+      "mean_stability_ari": 0.994306,
+      "min_stability_ari": 0.977224,
+      "cluster_sizes": {
+        "0": 33,
+        "1": 45,
+        "2": 24,
+        "3": 39,
+        "4": 38,
+        "5": 21
+      },
+      "meets_criteria": true,
+      "rejection_reasons": []
+    },
+    {
+      "feature_set": "primary",
+      "feature_columns": [
+        "Age",
+        "Annual Income (k$)",
+        "Spending Score (1-100)"
+      ],
+      "scaling_method": "standard",
+      "k": 7,
+      "n_init": 20,
+      "max_iter": 300,
+      "random_state": 42,
+      "inertia": 117.0116,
+      "silhouette_score": 0.417232,
+      "calinski_harabasz_score": 132.7743,
+      "davies_bouldin_score": 0.793467,
+      "min_cluster_size": 20,
+      "max_cluster_size": 39,
+      "min_cluster_size_pct": 0.1,
+      "max_cluster_size_pct": 0.195,
+      "mean_stability_ari": 1.0,
+      "min_stability_ari": 1.0,
+      "cluster_sizes": {
+        "0": 31,
+        "1": 39,
+        "2": 20,
+        "3": 24,
+        "4": 32,
+        "5": 34,
+        "6": 20
+      },
+      "meets_criteria": true,
+      "rejection_reasons": []
+    },
+    {
+      "feature_set": "primary",
+      "feature_columns": [
+        "Age",
+        "Annual Income (k$)",
+        "Spending Score (1-100)"
+      ],
+      "scaling_method": "standard",
+      "k": 8,
+      "n_init": 20,
+      "max_iter": 300,
+      "random_state": 42,
+      "inertia": 103.8286,
+      "silhouette_score": 0.408681,
+      "calinski_harabasz_score": 131.0744,
+      "davies_bouldin_score": 0.889278,
+      "min_cluster_size": 13,
+      "max_cluster_size": 39,
+      "min_cluster_size_pct": 0.065,
+      "max_cluster_size_pct": 0.195,
+      "mean_stability_ari": 0.974114,
+      "min_stability_ari": 0.940341,
+      "cluster_sizes": {
+        "0": 32,
+        "1": 39,
+        "2": 21,
+        "3": 24,
+        "4": 20,
+        "5": 20,
+        "6": 13,
+        "7": 31
+      },
+      "meets_criteria": true,
+      "rejection_reasons": []
+    },
+    {
+      "feature_set": "primary",
+      "feature_columns": [
+        "Age",
+        "Annual Income (k$)",
+        "Spending Score (1-100)"
+      ],
+      "scaling_method": "standard",
+      "k": 9,
+      "n_init": 20,
+      "max_iter": 300,
+      "random_state": 42,
+      "inertia": 92.3495,
+      "silhouette_score": 0.420074,
+      "calinski_harabasz_score": 131.2423,
+      "davies_bouldin_score": 0.854109,
+      "min_cluster_size": 10,
+      "max_cluster_size": 39,
+      "min_cluster_size_pct": 0.05,
+      "max_cluster_size_pct": 0.195,
+      "mean_stability_ari": 0.965704,
+      "min_stability_ari": 0.952479,
+      "cluster_sizes": {
+        "0": 39,
+        "1": 20,
+        "2": 23,
+        "3": 15,
+        "4": 31,
+        "5": 19,
+        "6": 11,
+        "7": 10,
+        "8": 32
+      },
+      "meets_criteria": true,
+      "rejection_reasons": []
+    },
+    {
+      "feature_set": "primary",
+      "feature_columns": [
+        "Age",
+        "Annual Income (k$)",
+        "Spending Score (1-100)"
+      ],
+      "scaling_method": "standard",
+      "k": 10,
+      "n_init": 20,
+      "max_iter": 300,
+      "random_state": 42,
+      "inertia": 81.9871,
+      "silhouette_score": 0.397284,
+      "calinski_harabasz_score": 133.3848,
+      "davies_bouldin_score": 0.905614,
+      "min_cluster_size": 11,
+      "max_cluster_size": 32,
+      "min_cluster_size_pct": 0.055,
+      "max_cluster_size_pct": 0.16,
+      "mean_stability_ari": 0.94342,
+      "min_stability_ari": 0.922805,
+      "cluster_sizes": {
+        "0": 20,
+        "1": 11,
+        "2": 23,
+        "3": 29,
+        "4": 19,
+        "5": 32,
+        "6": 11,
+        "7": 28,
+        "8": 15,
+        "9": 12
+      },
+      "meets_criteria": true,
+      "rejection_reasons": []
+    },
+    {
+      "feature_set": "primary",
+      "feature_columns": [
+        "Age",
+        "Annual Income (k$)",
+        "Spending Score (1-100)"
+      ],
+      "scaling_method": "robust",
+      "k": 2,
+      "n_init": 20,
+      "max_iter": 300,
+      "random_state": 42,
+      "inertia": 190.7934,
+      "silhouette_score": 0.327854,
+      "calinski_harabasz_score": 101.3361,
+      "davies_bouldin_score": 1.292601,
+      "min_cluster_size": 97,
+      "max_cluster_size": 103,
+      "min_cluster_size_pct": 0.485,
+      "max_cluster_size_pct": 0.515,
+      "mean_stability_ari": 1.0,
+      "min_stability_ari": 1.0,
+      "cluster_sizes": {
+        "0": 103,
+        "1": 97
+      },
+      "meets_criteria": true,
+      "rejection_reasons": []
+    },
+    {
+      "feature_set": "primary",
+      "feature_columns": [
+        "Age",
+        "Annual Income (k$)",
+        "Spending Score (1-100)"
+      ],
+      "scaling_method": "robust",
+      "k": 3,
+      "n_init": 20,
+      "max_iter": 300,
+      "random_state": 42,
+      "inertia": 142.5287,
+      "silhouette_score": 0.355172,
+      "calinski_harabasz_score": 100.8385,
+      "davies_bouldin_score": 1.061494,
+      "min_cluster_size": 46,
+      "max_cluster_size": 86,
+      "min_cluster_size_pct": 0.23,
+      "max_cluster_size_pct": 0.43,
+      "mean_stability_ari": 0.990635,
+      "min_stability_ari": 0.987514,
+      "cluster_sizes": {
+        "0": 46,
+        "1": 86,
+        "2": 68
+      },
+      "meets_criteria": true,
+      "rejection_reasons": []
+    },
+    {
+      "feature_set": "primary",
+      "feature_columns": [
+        "Age",
+        "Annual Income (k$)",
+        "Spending Score (1-100)"
+      ],
+      "scaling_method": "robust",
+      "k": 4,
+      "n_init": 20,
+      "max_iter": 300,
+      "random_state": 42,
+      "inertia": 98.8973,
+      "silhouette_score": 0.40531,
+      "calinski_harabasz_score": 125.2161,
+      "davies_bouldin_score": 0.922416,
+      "min_cluster_size": 38,
+      "max_cluster_size": 65,
+      "min_cluster_size_pct": 0.19,
+      "max_cluster_size_pct": 0.325,
+      "mean_stability_ari": 1.0,
+      "min_stability_ari": 1.0,
+      "cluster_sizes": {
+        "0": 65,
+        "1": 40,
+        "2": 57,
+        "3": 38
+      },
+      "meets_criteria": true,
+      "rejection_reasons": []
+    },
+    {
+      "feature_set": "primary",
+      "feature_columns": [
+        "Age",
+        "Annual Income (k$)",
+        "Spending Score (1-100)"
+      ],
+      "scaling_method": "robust",
+      "k": 5,
+      "n_init": 20,
+      "max_iter": 300,
+      "random_state": 42,
+      "inertia": 81.2843,
+      "silhouette_score": 0.416438,
+      "calinski_harabasz_score": 124.2415,
+      "davies_bouldin_score": 0.867207,
+      "min_cluster_size": 20,
+      "max_cluster_size": 54,
+      "min_cluster_size_pct": 0.1,
+      "max_cluster_size_pct": 0.27,
+      "mean_stability_ari": 1.0,
+      "min_stability_ari": 1.0,
+      "cluster_sizes": {
+        "0": 54,
+        "1": 39,
+        "2": 20,
+        "3": 47,
+        "4": 40
+      },
+      "meets_criteria": true,
+      "rejection_reasons": []
+    },
+    {
+      "feature_set": "primary",
+      "feature_columns": [
+        "Age",
+        "Annual Income (k$)",
+        "Spending Score (1-100)"
+      ],
+      "scaling_method": "robust",
+      "k": 6,
+      "n_init": 20,
+      "max_iter": 300,
+      "random_state": 42,
+      "inertia": 64.5408,
+      "silhouette_score": 0.427646,
+      "calinski_harabasz_score": 134.6023,
+      "davies_bouldin_score": 0.828288,
+      "min_cluster_size": 21,
+      "max_cluster_size": 45,
+      "min_cluster_size_pct": 0.105,
+      "max_cluster_size_pct": 0.225,
+      "mean_stability_ari": 0.996933,
+      "min_stability_ari": 0.98773,
+      "cluster_sizes": {
+        "0": 45,
+        "1": 39,
+        "2": 21,
+        "3": 39,
+        "4": 32,
+        "5": 24
+      },
+      "meets_criteria": true,
+      "rejection_reasons": []
+    },
+    {
+      "feature_set": "primary",
+      "feature_columns": [
+        "Age",
+        "Annual Income (k$)",
+        "Spending Score (1-100)"
+      ],
+      "scaling_method": "robust",
+      "k": 7,
+      "n_init": 20,
+      "max_iter": 300,
+      "random_state": 42,
+      "inertia": 56.5638,
+      "silhouette_score": 0.420595,
+      "calinski_harabasz_score": 131.8639,
+      "davies_bouldin_score": 0.786636,
+      "min_cluster_size": 20,
+      "max_cluster_size": 39,
+      "min_cluster_size_pct": 0.1,
+      "max_cluster_size_pct": 0.195,
+      "mean_stability_ari": 0.967457,
+      "min_stability_ari": 0.929281,
+      "cluster_sizes": {
+        "0": 30,
+        "1": 20,
+        "2": 32,
+        "3": 25,
+        "4": 39,
+        "5": 34,
+        "6": 20
+      },
+      "meets_criteria": true,
+      "rejection_reasons": []
+    },
+    {
+      "feature_set": "primary",
+      "feature_columns": [
+        "Age",
+        "Annual Income (k$)",
+        "Spending Score (1-100)"
+      ],
+      "scaling_method": "robust",
+      "k": 8,
+      "n_init": 20,
+      "max_iter": 300,
+      "random_state": 42,
+      "inertia": 50.3626,
+      "silhouette_score": 0.40719,
+      "calinski_harabasz_score": 129.6627,
+      "davies_bouldin_score": 0.893285,
+      "min_cluster_size": 13,
+      "max_cluster_size": 39,
+      "min_cluster_size_pct": 0.065,
+      "max_cluster_size_pct": 0.195,
+      "mean_stability_ari": 0.971545,
+      "min_stability_ari": 0.951586,
+      "cluster_sizes": {
+        "0": 39,
+        "1": 32,
+        "2": 32,
+        "3": 13,
+        "4": 20,
+        "5": 23,
+        "6": 20,
+        "7": 21
+      },
+      "meets_criteria": true,
+      "rejection_reasons": []
+    },
+    {
+      "feature_set": "primary",
+      "feature_columns": [
+        "Age",
+        "Annual Income (k$)",
+        "Spending Score (1-100)"
+      ],
+      "scaling_method": "robust",
+      "k": 9,
+      "n_init": 20,
+      "max_iter": 300,
+      "random_state": 42,
+      "inertia": 44.8665,
+      "silhouette_score": 0.419049,
+      "calinski_harabasz_score": 129.6145,
+      "davies_bouldin_score": 0.862971,
+      "min_cluster_size": 10,
+      "max_cluster_size": 39,
+      "min_cluster_size_pct": 0.05,
+      "max_cluster_size_pct": 0.195,
+      "mean_stability_ari": 0.968791,
+      "min_stability_ari": 0.957438,
+      "cluster_sizes": {
+        "0": 22,
+        "1": 32,
+        "2": 18,
+        "3": 39,
+        "4": 20,
+        "5": 16,
+        "6": 32,
+        "7": 10,
+        "8": 11
+      },
+      "meets_criteria": true,
+      "rejection_reasons": []
+    },
+    {
+      "feature_set": "primary",
+      "feature_columns": [
+        "Age",
+        "Annual Income (k$)",
+        "Spending Score (1-100)"
+      ],
+      "scaling_method": "robust",
+      "k": 10,
+      "n_init": 20,
+      "max_iter": 300,
+      "random_state": 42,
+      "inertia": 39.5443,
+      "silhouette_score": 0.401378,
+      "calinski_harabasz_score": 132.8759,
+      "davies_bouldin_score": 0.898466,
+      "min_cluster_size": 10,
+      "max_cluster_size": 32,
+      "min_cluster_size_pct": 0.05,
+      "max_cluster_size_pct": 0.16,
+      "mean_stability_ari": 0.951276,
+      "min_stability_ari": 0.903254,
+      "cluster_sizes": {
+        "0": 28,
+        "1": 31,
+        "2": 32,
+        "3": 17,
+        "4": 23,
+        "5": 20,
+        "6": 11,
+        "7": 17,
+        "8": 11,
+        "9": 10
+      },
+      "meets_criteria": true,
+      "rejection_reasons": []
+    },
+    {
+      "feature_set": "comparison",
+      "feature_columns": [
+        "Annual Income (k$)",
+        "Spending Score (1-100)"
+      ],
+      "scaling_method": "standard",
+      "k": 2,
+      "n_init": 20,
+      "max_iter": 300,
+      "random_state": 42,
+      "inertia": 269.691,
+      "silhouette_score": 0.321271,
+      "calinski_harabasz_score": 95.6694,
+      "davies_bouldin_score": 1.266954,
+      "min_cluster_size": 76,
+      "max_cluster_size": 124,
+      "min_cluster_size_pct": 0.38,
+      "max_cluster_size_pct": 0.62,
+      "mean_stability_ari": 0.764153,
+      "min_stability_ari": 0.545438,
+      "cluster_sizes": {
+        "0": 76,
+        "1": 124
+      },
+      "meets_criteria": false,
+      "rejection_reasons": [
+        "max_cluster_size_pct 0.6200 > 0.60",
+        "mean_stability_ari 0.7642 < 0.85"
+      ]
+    },
+    {
+      "feature_set": "comparison",
+      "feature_columns": [
+        "Annual Income (k$)",
+        "Spending Score (1-100)"
+      ],
+      "scaling_method": "standard",
+      "k": 3,
+      "n_init": 20,
+      "max_iter": 300,
+      "random_state": 42,
+      "inertia": 157.704,
+      "silhouette_score": 0.466585,
+      "calinski_harabasz_score": 151.3351,
+      "davies_bouldin_score": 0.716482,
+      "min_cluster_size": 38,
+      "max_cluster_size": 123,
+      "min_cluster_size_pct": 0.19,
+      "max_cluster_size_pct": 0.615,
+      "mean_stability_ari": 1.0,
+      "min_stability_ari": 1.0,
+      "cluster_sizes": {
+        "0": 38,
+        "1": 39,
+        "2": 123
+      },
+      "meets_criteria": false,
+      "rejection_reasons": [
+        "max_cluster_size_pct 0.6150 > 0.60"
+      ]
+    },
+    {
+      "feature_set": "comparison",
+      "feature_columns": [
+        "Annual Income (k$)",
+        "Spending Score (1-100)"
+      ],
+      "scaling_method": "standard",
+      "k": 4,
+      "n_init": 20,
+      "max_iter": 300,
+      "random_state": 42,
+      "inertia": 108.9213,
+      "silhouette_score": 0.493907,
+      "calinski_harabasz_score": 174.5952,
+      "davies_bouldin_score": 0.709556,
+      "min_cluster_size": 23,
+      "max_cluster_size": 100,
+      "min_cluster_size_pct": 0.115,
+      "max_cluster_size_pct": 0.5,
+      "mean_stability_ari": 1.0,
+      "min_stability_ari": 1.0,
+      "cluster_sizes": {
+        "0": 23,
+        "1": 38,
+        "2": 100,
+        "3": 39
+      },
+      "meets_criteria": true,
+      "rejection_reasons": []
+    },
+    {
+      "feature_set": "comparison",
+      "feature_columns": [
+        "Annual Income (k$)",
+        "Spending Score (1-100)"
+      ],
+      "scaling_method": "standard",
+      "k": 5,
+      "n_init": 20,
+      "max_iter": 300,
+      "random_state": 42,
+      "inertia": 65.5684,
+      "silhouette_score": 0.554657,
+      "calinski_harabasz_score": 248.6493,
+      "davies_bouldin_score": 0.572236,
+      "min_cluster_size": 22,
+      "max_cluster_size": 81,
+      "min_cluster_size_pct": 0.11,
+      "max_cluster_size_pct": 0.405,
+      "mean_stability_ari": 1.0,
+      "min_stability_ari": 1.0,
+      "cluster_sizes": {
+        "0": 81,
+        "1": 39,
+        "2": 22,
+        "3": 35,
+        "4": 23
+      },
+      "meets_criteria": true,
+      "rejection_reasons": []
+    },
+    {
+      "feature_set": "comparison",
+      "feature_columns": [
+        "Annual Income (k$)",
+        "Spending Score (1-100)"
+      ],
+      "scaling_method": "standard",
+      "k": 6,
+      "n_init": 20,
+      "max_iter": 300,
+      "random_state": 42,
+      "inertia": 55.0573,
+      "silhouette_score": 0.53988,
+      "calinski_harabasz_score": 243.0879,
+      "davies_bouldin_score": 0.654567,
+      "min_cluster_size": 10,
+      "max_cluster_size": 81,
+      "min_cluster_size_pct": 0.05,
+      "max_cluster_size_pct": 0.405,
+      "mean_stability_ari": 0.992047,
+      "min_stability_ari": 0.984094,
+      "cluster_sizes": {
+        "0": 81,
+        "1": 35,
+        "2": 10,
+        "3": 23,
+        "4": 22,
+        "5": 29
+      },
+      "meets_criteria": true,
+      "rejection_reasons": []
+    },
+    {
+      "feature_set": "comparison",
+      "feature_columns": [
+        "Annual Income (k$)",
+        "Spending Score (1-100)"
+      ],
+      "scaling_method": "standard",
+      "k": 7,
+      "n_init": 20,
+      "max_iter": 300,
+      "random_state": 42,
+      "inertia": 44.8648,
+      "silhouette_score": 0.528149,
+      "calinski_harabasz_score": 254.6212,
+      "davies_bouldin_score": 0.714784,
+      "min_cluster_size": 10,
+      "max_cluster_size": 79,
+      "min_cluster_size_pct": 0.05,
+      "max_cluster_size_pct": 0.395,
+      "mean_stability_ari": 1.0,
+      "min_stability_ari": 1.0,
+      "cluster_sizes": {
+        "0": 22,
+        "1": 79,
+        "2": 23,
+        "3": 27,
+        "4": 10,
+        "5": 10,
+        "6": 29
+      },
+      "meets_criteria": true,
+      "rejection_reasons": []
+    },
+    {
+      "feature_set": "comparison",
+      "feature_columns": [
+        "Annual Income (k$)",
+        "Spending Score (1-100)"
+      ],
+      "scaling_method": "standard",
+      "k": 8,
+      "n_init": 20,
+      "max_iter": 300,
+      "random_state": 42,
+      "inertia": 37.1481,
+      "silhouette_score": 0.456721,
+      "calinski_harabasz_score": 267.9142,
+      "davies_bouldin_score": 0.757911,
+      "min_cluster_size": 10,
+      "max_cluster_size": 45,
+      "min_cluster_size_pct": 0.05,
+      "max_cluster_size_pct": 0.225,
+      "mean_stability_ari": 0.935276,
+      "min_stability_ari": 0.868015,
+      "cluster_sizes": {
+        "0": 10,
+        "1": 45,
+        "2": 10,
+        "3": 42,
+        "4": 29,
+        "5": 21,
+        "6": 21,
+        "7": 22
+      },
+      "meets_criteria": true,
+      "rejection_reasons": []
+    },
+    {
+      "feature_set": "comparison",
+      "feature_columns": [
+        "Annual Income (k$)",
+        "Spending Score (1-100)"
+      ],
+      "scaling_method": "standard",
+      "k": 9,
+      "n_init": 20,
+      "max_iter": 300,
+      "random_state": 42,
+      "inertia": 32.3923,
+      "silhouette_score": 0.457085,
+      "calinski_harabasz_score": 270.9484,
+      "davies_bouldin_score": 0.763226,
+      "min_cluster_size": 10,
+      "max_cluster_size": 42,
+      "min_cluster_size_pct": 0.05,
+      "max_cluster_size_pct": 0.21,
+      "mean_stability_ari": 0.98734,
+      "min_stability_ari": 0.957274,
+      "cluster_sizes": {
+        "0": 11,
+        "1": 11,
+        "2": 10,
+        "3": 42,
+        "4": 21,
+        "5": 42,
+        "6": 28,
+        "7": 23,
+        "8": 12
+      },
+      "meets_criteria": true,
+      "rejection_reasons": []
+    },
+    {
+      "feature_set": "comparison",
+      "feature_columns": [
+        "Annual Income (k$)",
+        "Spending Score (1-100)"
+      ],
+      "scaling_method": "standard",
+      "k": 10,
+      "n_init": 20,
+      "max_iter": 300,
+      "random_state": 42,
+      "inertia": 29.6858,
+      "silhouette_score": 0.436212,
+      "calinski_harabasz_score": 263.3497,
+      "davies_bouldin_score": 0.764524,
+      "min_cluster_size": 10,
+      "max_cluster_size": 38,
+      "min_cluster_size_pct": 0.05,
+      "max_cluster_size_pct": 0.19,
+      "mean_stability_ari": 0.759383,
+      "min_stability_ari": 0.743681,
+      "cluster_sizes": {
+        "0": 12,
+        "1": 24,
+        "2": 22,
+        "3": 11,
+        "4": 21,
+        "5": 21,
+        "6": 13,
+        "7": 28,
+        "8": 10,
+        "9": 38
+      },
+      "meets_criteria": false,
+      "rejection_reasons": [
+        "mean_stability_ari 0.7594 < 0.85"
+      ]
+    },
+    {
+      "feature_set": "comparison",
+      "feature_columns": [
+        "Annual Income (k$)",
+        "Spending Score (1-100)"
+      ],
+      "scaling_method": "robust",
+      "k": 2,
+      "n_init": 20,
+      "max_iter": 300,
+      "random_state": 42,
+      "inertia": 127.2274,
+      "silhouette_score": 0.306834,
+      "calinski_harabasz_score": 103.5187,
+      "davies_bouldin_score": 1.218164,
+      "min_cluster_size": 90,
+      "max_cluster_size": 110,
+      "min_cluster_size_pct": 0.45,
+      "max_cluster_size_pct": 0.55,
+      "mean_stability_ari": 1.0,
+      "min_stability_ari": 1.0,
+      "cluster_sizes": {
+        "0": 110,
+        "1": 90
+      },
+      "meets_criteria": true,
+      "rejection_reasons": []
+    },
+    {
+      "feature_set": "comparison",
+      "feature_columns": [
+        "Annual Income (k$)",
+        "Spending Score (1-100)"
+      ],
+      "scaling_method": "robust",
+      "k": 3,
+      "n_init": 20,
+      "max_iter": 300,
+      "random_state": 42,
+      "inertia": 76.1309,
+      "silhouette_score": 0.470294,
+      "calinski_harabasz_score": 152.1714,
+      "davies_bouldin_score": 0.71188,
+      "min_cluster_size": 38,
+      "max_cluster_size": 123,
+      "min_cluster_size_pct": 0.19,
+      "max_cluster_size_pct": 0.615,
+      "mean_stability_ari": 1.0,
+      "min_stability_ari": 1.0,
+      "cluster_sizes": {
+        "0": 38,
+        "1": 39,
+        "2": 123
+      },
+      "meets_criteria": false,
+      "rejection_reasons": [
+        "max_cluster_size_pct 0.6150 > 0.60"
+      ]
+    },
+    {
+      "feature_set": "comparison",
+      "feature_columns": [
+        "Annual Income (k$)",
+        "Spending Score (1-100)"
+      ],
+      "scaling_method": "robust",
+      "k": 4,
+      "n_init": 20,
+      "max_iter": 300,
+      "random_state": 42,
+      "inertia": 53.1971,
+      "silhouette_score": 0.490984,
+      "calinski_harabasz_score": 172.6118,
+      "davies_bouldin_score": 0.712579,
+      "min_cluster_size": 23,
+      "max_cluster_size": 100,
+      "min_cluster_size_pct": 0.115,
+      "max_cluster_size_pct": 0.5,
+      "mean_stability_ari": 1.0,
+      "min_stability_ari": 1.0,
+      "cluster_sizes": {
+        "0": 23,
+        "1": 38,
+        "2": 100,
+        "3": 39
+      },
+      "meets_criteria": true,
+      "rejection_reasons": []
+    },
+    {
+      "feature_set": "comparison",
+      "feature_columns": [
+        "Annual Income (k$)",
+        "Spending Score (1-100)"
+      ],
+      "scaling_method": "robust",
+      "k": 5,
+      "n_init": 20,
+      "max_iter": 300,
+      "random_state": 42,
+      "inertia": 32.2791,
+      "silhouette_score": 0.551652,
+      "calinski_harabasz_score": 243.8555,
+      "davies_bouldin_score": 0.573377,
+      "min_cluster_size": 22,
+      "max_cluster_size": 81,
+      "min_cluster_size_pct": 0.11,
+      "max_cluster_size_pct": 0.405,
+      "mean_stability_ari": 1.0,
+      "min_stability_ari": 1.0,
+      "cluster_sizes": {
+        "0": 23,
+        "1": 39,
+        "2": 35,
+        "3": 22,
+        "4": 81
+      },
+      "meets_criteria": true,
+      "rejection_reasons": []
+    },
+    {
+      "feature_set": "comparison",
+      "feature_columns": [
+        "Annual Income (k$)",
+        "Spending Score (1-100)"
+      ],
+      "scaling_method": "robust",
+      "k": 6,
+      "n_init": 20,
+      "max_iter": 300,
+      "random_state": 42,
+      "inertia": 26.8638,
+      "silhouette_score": 0.539088,
+      "calinski_harabasz_score": 241.0302,
+      "davies_bouldin_score": 0.646013,
+      "min_cluster_size": 10,
+      "max_cluster_size": 81,
+      "min_cluster_size_pct": 0.05,
+      "max_cluster_size_pct": 0.405,
+      "mean_stability_ari": 0.997377,
+      "min_stability_ari": 0.994754,
+      "cluster_sizes": {
+        "0": 35,
+        "1": 81,
+        "2": 10,
+        "3": 22,
+        "4": 23,
+        "5": 29
+      },
+      "meets_criteria": true,
+      "rejection_reasons": []
+    },
+    {
+      "feature_set": "comparison",
+      "feature_columns": [
+        "Annual Income (k$)",
+        "Spending Score (1-100)"
+      ],
+      "scaling_method": "robust",
+      "k": 7,
+      "n_init": 20,
+      "max_iter": 300,
+      "random_state": 42,
+      "inertia": 21.583,
+      "silhouette_score": 0.530186,
+      "calinski_harabasz_score": 256.5844,
+      "davies_bouldin_score": 0.703794,
+      "min_cluster_size": 10,
+      "max_cluster_size": 78,
+      "min_cluster_size_pct": 0.05,
+      "max_cluster_size_pct": 0.39,
+      "mean_stability_ari": 0.997206,
+      "min_stability_ari": 0.994412,
+      "cluster_sizes": {
+        "0": 22,
+        "1": 28,
+        "2": 78,
+        "3": 29,
+        "4": 10,
+        "5": 23,
+        "6": 10
+      },
+      "meets_criteria": true,
+      "rejection_reasons": []
+    },
+    {
+      "feature_set": "comparison",
+      "feature_columns": [
+        "Annual Income (k$)",
+        "Spending Score (1-100)"
+      ],
+      "scaling_method": "robust",
+      "k": 8,
+      "n_init": 20,
+      "max_iter": 300,
+      "random_state": 42,
+      "inertia": 17.7665,
+      "silhouette_score": 0.461783,
+      "calinski_harabasz_score": 271.6808,
+      "davies_bouldin_score": 0.741926,
+      "min_cluster_size": 10,
+      "max_cluster_size": 44,
+      "min_cluster_size_pct": 0.05,
+      "max_cluster_size_pct": 0.22,
+      "mean_stability_ari": 0.900676,
+      "min_stability_ari": 0.806755,
+      "cluster_sizes": {
+        "0": 21,
+        "1": 42,
+        "2": 29,
+        "3": 10,
+        "4": 21,
+        "5": 44,
+        "6": 23,
+        "7": 10
+      },
+      "meets_criteria": true,
+      "rejection_reasons": []
+    },
+    {
+      "feature_set": "comparison",
+      "feature_columns": [
+        "Annual Income (k$)",
+        "Spending Score (1-100)"
+      ],
+      "scaling_method": "robust",
+      "k": 9,
+      "n_init": 20,
+      "max_iter": 300,
+      "random_state": 42,
+      "inertia": 15.6509,
+      "silhouette_score": 0.459711,
+      "calinski_harabasz_score": 271.6774,
+      "davies_bouldin_score": 0.75571,
+      "min_cluster_size": 10,
+      "max_cluster_size": 47,
+      "min_cluster_size_pct": 0.05,
+      "max_cluster_size_pct": 0.235,
+      "mean_stability_ari": 0.864036,
+      "min_stability_ari": 0.800145,
+      "cluster_sizes": {
+        "0": 11,
+        "1": 10,
+        "2": 28,
+        "3": 36,
+        "4": 47,
+        "5": 21,
+        "6": 24,
+        "7": 11,
+        "8": 12
+      },
+      "meets_criteria": true,
+      "rejection_reasons": []
+    },
+    {
+      "feature_set": "comparison",
+      "feature_columns": [
+        "Annual Income (k$)",
+        "Spending Score (1-100)"
+      ],
+      "scaling_method": "robust",
+      "k": 10,
+      "n_init": 20,
+      "max_iter": 300,
+      "random_state": 42,
+      "inertia": 14.1291,
+      "silhouette_score": 0.450407,
+      "calinski_harabasz_score": 268.3743,
+      "davies_bouldin_score": 0.758873,
+      "min_cluster_size": 7,
+      "max_cluster_size": 43,
+      "min_cluster_size_pct": 0.035,
+      "max_cluster_size_pct": 0.215,
+      "mean_stability_ari": 0.858554,
+      "min_stability_ari": 0.697931,
+      "cluster_sizes": {
+        "0": 42,
+        "1": 10,
+        "2": 12,
+        "3": 14,
+        "4": 21,
+        "5": 18,
+        "6": 22,
+        "7": 43,
+        "8": 7,
+        "9": 11
+      },
+      "meets_criteria": false,
+      "rejection_reasons": [
+        "min_cluster_size_pct 0.0350 < 0.05"
+      ]
+    }
+  ],
+  "cluster_profiles": [
+    {
+      "cluster_id": 0,
+      "segment_name": "Mature Balanced Regulars",
+      "customer_count": 45,
+      "customer_share_pct": 22.5,
+      "avg_age": 56.33,
+      "min_age": 43,
+      "max_age": 70,
+      "avg_annual_income_k": 54.27,
+      "avg_spending_score": 49.07,
+      "female_count": 26,
+      "male_count": 19,
+      "female_pct": 57.8,
+      "male_pct": 42.2,
+      "business_interpretation": "Older customers with moderate annual income and steady, predictable spending.",
+      "marketing_strategy": "Focus on reliability, repeat-visit loyalty perks, comfort/utility categories, and seasonal appreciation campaigns."
+    },
+    {
+      "cluster_id": 1,
+      "segment_name": "Young Mainstream Shoppers",
+      "customer_count": 39,
+      "customer_share_pct": 19.5,
+      "avg_age": 26.51,
+      "min_age": 18,
+      "max_age": 40,
+      "avg_annual_income_k": 57.97,
+      "avg_spending_score": 46.69,
+      "female_count": 24,
+      "male_count": 15,
+      "female_pct": 61.5,
+      "male_pct": 38.5,
+      "business_interpretation": "Younger customers with moderate income and balanced spending behaviour.",
+      "marketing_strategy": "Drive engagement via mobile-first campaigns, social referrals, and trend-driven mid-tier product recommendations."
+    },
+    {
+      "cluster_id": 2,
+      "segment_name": "Budget-Conscious Occasional Shoppers",
+      "customer_count": 21,
+      "customer_share_pct": 10.5,
+      "avg_age": 45.52,
+      "min_age": 20,
+      "max_age": 67,
+      "avg_annual_income_k": 26.29,
+      "avg_spending_score": 19.38,
+      "female_count": 13,
+      "male_count": 8,
+      "female_pct": 61.9,
+      "male_pct": 38.1,
+      "business_interpretation": "Customers with both lower annual income and conservative spending scores.",
+      "marketing_strategy": "Use low-cost digital campaigns highlighting essential value packs, clearance events, and entry-level loyalty discounts."
+    },
+    {
+      "cluster_id": 3,
+      "segment_name": "High-Value Prime Shoppers",
+      "customer_count": 39,
+      "customer_share_pct": 19.5,
+      "avg_age": 32.69,
+      "min_age": 27,
+      "max_age": 40,
+      "avg_annual_income_k": 86.54,
+      "avg_spending_score": 82.13,
+      "female_count": 21,
+      "male_count": 18,
+      "female_pct": 53.8,
+      "male_pct": 46.2,
+      "business_interpretation": "Customers with high annual income and high spending scores, representing top current revenue contributors.",
+      "marketing_strategy": "Prioritize VIP retention, early access to premium launches, personalized concierge offers, and tiered loyalty rewards."
+    },
+    {
+      "cluster_id": 4,
+      "segment_name": "Affluent Conservative Savers",
+      "customer_count": 32,
+      "customer_share_pct": 16.0,
+      "avg_age": 42.62,
+      "min_age": 19,
+      "max_age": 59,
+      "avg_annual_income_k": 89.44,
+      "avg_spending_score": 17.34,
+      "female_count": 14,
+      "male_count": 18,
+      "female_pct": 43.8,
+      "male_pct": 56.2,
+      "business_interpretation": "Customers with high annual income but low mall spending scores, indicating untapped wallet share.",
+      "marketing_strategy": "Target with quality-focused value propositions, curated premium bundles, and high-trust experiential promotions."
+    },
+    {
+      "cluster_id": 5,
+      "segment_name": "Value-Seeking High Spenders",
+      "customer_count": 24,
+      "customer_share_pct": 12.0,
+      "avg_age": 25.25,
+      "min_age": 18,
+      "max_age": 35,
+      "avg_annual_income_k": 25.83,
+      "avg_spending_score": 76.92,
+      "female_count": 14,
+      "male_count": 10,
+      "female_pct": 58.3,
+      "male_pct": 41.7,
+      "business_interpretation": "Customers with lower annual income yet high spending engagement, likely drawn to aspirational or promotional purchases.",
+      "marketing_strategy": "Engage with seasonal flash deals, installment-friendly bundles, and points-based cashback incentives without overextending credit risk."
+    }
+  ],
+  "plots": [
+    "elbow_curve.png",
+    "silhouette_comparison.png",
+    "customer_segmentation_scatter.png",
+    "cluster_centroids.png",
+    "cluster_size_distribution.png",
+    "age_vs_spending_analysis.png",
+    "income_vs_spending_analysis.png",
+    "cluster_profile_comparison.png"
+  ]
+}

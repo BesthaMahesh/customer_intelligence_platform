@@ -1,0 +1,103 @@
+{
+  "generated_at_utc": "2026-12-17T07:54:16.968761+00:00",
+  "reference_row_count": 200,
+  "current_row_count": 200,
+  "dataset_drift_detected": false,
+  "drifted_features": [],
+  "thresholds": {
+    "ks_p_value_threshold": 0.05,
+    "psi_critical_threshold": 0.2,
+    "max_missing_share": 0.01
+  },
+  "feature_drift": {
+    "Age": {
+      "reference_mean": 38.85,
+      "current_mean": 38.85,
+      "reference_std": 13.969,
+      "current_std": 13.969,
+      "reference_missing_share": 0.0,
+      "current_missing_share": 0.0,
+      "missing_threshold_exceeded": false,
+      "ks_statistic": 0.0,
+      "ks_p_value": 1.0,
+      "psi": 0.0,
+      "drift_detected": false
+    },
+    "Annual Income (k$)": {
+      "reference_mean": 60.56,
+      "current_mean": 60.56,
+      "reference_std": 26.2647,
+      "current_std": 26.2647,
+      "reference_missing_share": 0.0,
+      "current_missing_share": 0.0,
+      "missing_threshold_exceeded": false,
+      "ks_statistic": 0.0,
+      "ks_p_value": 1.0,
+      "psi": 0.0,
+      "drift_detected": false
+    },
+    "Spending Score (1-100)": {
+      "reference_mean": 50.2,
+      "current_mean": 50.2,
+      "reference_std": 25.8235,
+      "current_std": 25.8235,
+      "reference_missing_share": 0.0,
+      "current_missing_share": 0.0,
+      "missing_threshold_exceeded": false,
+      "ks_statistic": 0.0,
+      "ks_p_value": 1.0,
+      "psi": 0.0,
+      "drift_detected": false
+    }
+  },
+  "categorical_summary": {
+    "Gender": {
+      "reference_counts": {
+        "Female": 112,
+        "Male": 88
+      },
+      "current_counts": {
+        "Female": 112,
+        "Male": 88
+      },
+      "current_missing_share": 0.0
+    }
+  },
+  "segment_distribution_drift": {
+    "available": true,
+    "max_abs_share_shift": 0.0,
+    "segments": {
+      "0": {
+        "reference_share": 0.225,
+        "current_share": 0.225,
+        "abs_share_shift": 0.0
+      },
+      "1": {
+        "reference_share": 0.195,
+        "current_share": 0.195,
+        "abs_share_shift": 0.0
+      },
+      "2": {
+        "reference_share": 0.105,
+        "current_share": 0.105,
+        "abs_share_shift": 0.0
+      },
+      "3": {
+        "reference_share": 0.195,
+        "current_share": 0.195,
+        "abs_share_shift": 0.0
+      },
+      "4": {
+        "reference_share": 0.16,
+        "current_share": 0.16,
+        "abs_share_shift": 0.0
+      },
+      "5": {
+        "reference_share": 0.12,
+        "current_share": 0.12,
+        "abs_share_shift": 0.0
+      }
+    }
+  },
+  "evidently_metrics_count": 5
+}

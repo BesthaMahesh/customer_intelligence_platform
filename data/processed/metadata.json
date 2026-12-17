@@ -1,0 +1,31 @@
+{
+  "dataset_name": "Mall_Customers",
+  "ingested_at_utc": "2026-12-17T07:55:58.897306+00:00",
+  "raw_file": "data/raw/Mall_Customers.csv",
+  "raw_file_size_bytes": 3981,
+  "raw_sha256": "416a4f62a8f33841a16e1db5297f0e05d3b65b05e73632cedae58e739e1e1f77",
+  "processed_parquet_file": "data/processed/customers.parquet",
+  "row_count": 200,
+  "column_count": 5,
+  "columns": [
+    "CustomerID",
+    "Gender",
+    "Age",
+    "Annual Income (k$)",
+    "Spending Score (1-100)"
+  ],
+  "dtypes": {
+    "CustomerID": "int64",
+    "Gender": "string",
+    "Age": "int64",
+    "Annual Income (k$)": "int64",
+    "Spending Score (1-100)": "int64"
+  },
+  "polars_schema": {
+    "CustomerID": "Int64",
+    "Gender": "String",
+    "Age": "Int64",
+    "Annual Income (k$)": "Int64",
+    "Spending Score (1-100)": "Int64"
+  }
+}

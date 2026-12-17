@@ -1,0 +1,51 @@
+stages:
+  ingest:
+    cmd: python -m src.ingestion.ingestion
+    deps:
+      - data/raw/Mall_Customers.csv
+      - src/ingestion/ingestion.py
+      - params.yaml
+    outs:
+      - data/processed/customers.parquet
+      - data/processed/metadata.json
+      - artifacts/reports/data_ingestion_report.json
+
+  validate:
+    cmd: python -m src.validation.validate_data
+    deps:
+      - data/processed/customers.parquet
+      - src/validation/validate_data.py
+      - params.yaml
+    outs:
+      - data/processed/customers_validated.parquet
+      - data/reference/reference_customers.parquet
+      - artifacts/reports/data_quality_report.json
+
+  preprocess:
+    cmd: python -m src.preprocessing.preprocess
+    deps:
+      - data/processed/customers_validated.parquet
+      - src/features/feature_engineering.py
+      - src/preprocessing/preprocess.py
+      - params.yaml
+    outs:
+      - data/features/customer_features.parquet
+      - artifacts/models/preprocessor.joblib
+      - artifacts/reports/scaling_comparison.json
+
+  train:
+    cmd: python -m src.registry.model_registry
+    deps:
+      - data/processed/customers_validated.parquet
+      - src/training/train.py
+      - src/training/experiment.py
+      - src/evaluation/evaluate.py
+      - src/registry/model_registry.py
+      - params.yaml
+    outs:
+      - artifacts/models/segmentation_bundle.joblib
+      - artifacts/models/model_metadata.json
+      - artifacts/reports/model_evaluation.json
+      - artifacts/reports/cluster_profiles.csv
+      - data/features/customer_segments.csv
+      - artifacts/plots

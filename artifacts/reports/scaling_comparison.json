@@ -1,0 +1,64 @@
+{
+  "feature_columns": [
+    "Age",
+    "Annual Income (k$)",
+    "Spending Score (1-100)"
+  ],
+  "row_count": 200,
+  "scalers": {
+    "standard": {
+      "Age": {
+        "mean": -0.0,
+        "std": 1.002509,
+        "median": -0.204535,
+        "iqr": 1.453275,
+        "min": -1.496335,
+        "max": 2.235532
+      },
+      "Annual Income (k$)": {
+        "mean": -0.0,
+        "std": 1.002509,
+        "median": 0.035879,
+        "iqr": 1.393184,
+        "min": -1.738999,
+        "max": 2.917671
+      },
+      "Spending Score (1-100)": {
+        "mean": -0.0,
+        "std": 1.002509,
+        "median": -0.007764,
+        "iqr": 1.484925,
+        "min": -1.910021,
+        "max": 1.894492
+      }
+    },
+    "robust": {
+      "Age": {
+        "mean": 0.140741,
+        "std": 0.689828,
+        "median": 0.0,
+        "iqr": 1.0,
+        "min": -0.888889,
+        "max": 1.679012
+      },
+      "Annual Income (k$)": {
+        "mean": -0.025753,
+        "std": 0.719581,
+        "median": 0.0,
+        "iqr": 1.0,
+        "min": -1.273973,
+        "max": 2.068493
+      },
+      "Spending Score (1-100)": {
+        "mean": 0.005229,
+        "std": 0.675125,
+        "median": 0.0,
+        "iqr": 1.0,
+        "min": -1.281046,
+        "max": 1.281046
+      }
+    }
+  },
+  "generated_at_utc": "2026-12-17T07:55:59.110995+00:00",
+  "selected_default_scaling": "standard"
+}
