@@ -14,8 +14,9 @@ import pandas as pd
 from mlflow.models import infer_signature
 from mlflow.tracking import MlflowClient
 
+from src.inference import predict_from_bundle
 from src.training.experiment import CandidateEvaluation
-from src.training.train import TrainingResult, predict_from_bundle
+from src.training.train import TrainingResult
 from src.utils.config import load_params, resolve_path
 from src.utils.logging_config import get_logger
 

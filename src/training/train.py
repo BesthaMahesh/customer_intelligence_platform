@@ -18,6 +18,7 @@ from src.evaluation.evaluate import (
     generate_evaluation_plots,
 )
 from src.features.feature_engineering import assign_age_group
+from src.inference import predict_from_bundle as predict_from_bundle
 from src.preprocessing.preprocess import fit_preprocessor, save_preprocessor
 from src.training.experiment import (
     CandidateEvaluation,

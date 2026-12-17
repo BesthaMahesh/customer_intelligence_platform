@@ -16,7 +16,7 @@ from evidently import Report
 from evidently.presets import DataDriftPreset
 from scipy.stats import ks_2samp
 
-from src.training.train import predict_from_bundle
+from src.inference import predict_from_bundle
 from src.utils.config import load_params, resolve_path
 from src.utils.logging_config import get_logger
 

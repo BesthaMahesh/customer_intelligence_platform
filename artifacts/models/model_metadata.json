@@ -2,7 +2,7 @@
   "model_name": "customer_segmentation_kmeans",
   "model_version": "1.0.0",
   "algorithm": "KMeans",
-  "trained_at_utc": "2026-12-17T07:57:59.929159+00:00",
+  "trained_at_utc": "2026-12-17T15:27:25.419079+00:00",
   "feature_columns": [
     "Age",
     "Annual Income (k$)",

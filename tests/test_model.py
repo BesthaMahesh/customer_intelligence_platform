@@ -9,8 +9,9 @@ import joblib
 import pandas as pd
 
 from src.evaluation.evaluate import generate_cluster_profiles
+from src.inference import predict_from_bundle
 from src.ingestion.ingestion import run_ingestion
-from src.training.train import predict_from_bundle, run_training
+from src.training.train import run_training
 from src.validation.validate_data import run_validation
 
 
